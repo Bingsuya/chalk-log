@@ -40,7 +40,7 @@ GitHub Pages가 `main` 브랜치 루트를 그대로 배포해요.
 
 - **Supabase 표 `entries`** (`supabase/schema.sql`): `user_id, kind, key, data(jsonb)`
   - `kind = 'workout'`, `key = 'YYYY-MM-DD'`: `{date, types[], minutes, feel, note, run:{km, sec}, updatedAt}`
-  - `kind = 'lift'`, `key = 동작 id`: `{name, custom, history:[{id, kg, date}]}` (무게는 항상 kg로 저장)
+  - `kind = 'lift'`, `key = 동작 id`: `{name, custom, group?, history:[{id, kg, date, reps?}]}` (무게는 항상 kg로 저장, 직접 추가한 동작은 `group`이 '스쿼트' 같은 카테고리 이름이면 그 칸에, 없으면 '내 동작'에 보여요)
   - `kind = 'settings'`, `key = 'settings'`: `{customTypes:[{id,name}], goals:[{from:'월요일 날짜', perWeek, month:'YYYY-MM'}], favLifts:['동작 id', … 최대 5개]}`
   - 각자 자기 줄만 읽고 쓸 수 있게 RLS로 막혀 있어요.
 - **Supabase 표 `feedback`** (`supabase/feedback.sql`): 누구나 보내기만, 읽기는 관리자(대시보드)만.

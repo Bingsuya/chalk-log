@@ -180,6 +180,21 @@ form.day{background:var(--surface);border:1px solid var(--line);border-radius:va
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .group{display:flex;flex-direction:column;gap:14px}
 .group h3{font-size:18px;font-weight:700}
+.group-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.add-in{appearance:none;border:1px dashed var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.add-in:hover{color:var(--ink);border-color:var(--ink)}
+.group .inline-add select,.inline-add select{border:1px solid var(--line);border-radius:8px;padding:9px 8px;background:var(--surface);color:var(--ink);font:inherit;max-width:40%}
+.help-link{appearance:none;border:0;background:var(--accent-soft);color:var(--accent-2);font:inherit;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;cursor:pointer;margin-top:6px}
+.terms{display:flex;flex-direction:column;gap:14px}
+.term{border:1px solid var(--hair);border-radius:16px;padding:14px 16px;background:var(--surface)}
+.term h4{margin:0 0 4px;font-size:16px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.term h4 small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.term p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.6}
+.term .ex{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:13px;color:var(--ink-2)}
+.term .ex b{color:var(--ink)}
+.group-pick{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.group-pick label{font-size:13px;font-weight:700}
+.group-pick select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface);color:var(--ink);font:inherit}
 .lifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .lift{all:unset;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;transition:box-shadow .2s}
 .lift:hover{box-shadow:var(--shadow)}
@@ -192,10 +207,16 @@ form.day{background:var(--surface);border:1px solid var(--line);border-radius:va
 .lift .w.none{font-size:13px;font-weight:500;color:var(--muted);line-height:1.4;min-height:26px;display:flex;align-items:center;gap:6px;letter-spacing:0}
 .lift .meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);min-height:18px}
 .lift .spark{height:20px}
-.lift .star{color:var(--p-yellow);margin-right:3px}
+.star-i{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
+.star-i path{stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.star-i.on path{fill:currentColor}
+.lift .nm .star{display:inline;color:var(--p-yellow);margin-right:4px;font-size:.95em}
+.dlg-bar .icon-btn{width:44px;height:44px}
+.fav-btn .star-i{width:28px;height:28px}
+.fav-group h3 .star-i{color:var(--p-yellow);margin-right:2px}
 .fav-group h3 small{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px;font-family:var(--f)}
 .fav-hint{margin:0;padding:12px 14px;border:1px dashed var(--line);border-radius:16px;font-size:13px;color:var(--muted)}
-.fav-btn{font-size:22px;color:var(--muted)}
+.fav-btn{font-size:24px;color:var(--muted)}
 .fav-btn[aria-pressed="true"]{color:var(--p-yellow)}
 .up{font-weight:600;color:var(--ok);font-size:13px}
 .pr-badge{font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:0 6px;border-radius:4px;margin-left:8px;vertical-align:2px}
@@ -214,8 +235,10 @@ form.day{background:var(--surface);border:1px solid var(--line);border-radius:va
 /* modal */
 dialog{border:0;border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0;width:min(600px,calc(100% - 24px));max-height:calc(100% - 32px);box-shadow:0 8px 28px rgba(0,0,0,.28)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
-.dlg-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--hair);background:var(--surface)}
-.dlg-bar .bt{flex:1;text-align:center;font-weight:700;font-size:16px}
+.dlg-bar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--hair);background:var(--surface)}
+/* close button left, title always centred in the middle column, an optional button (e.g. ☆) on the right */
+.dlg-bar .bt{grid-column:2;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg-bar .bt+*{grid-column:3}
 .dlg{padding:24px;display:flex;flex-direction:column;gap:24px}
 .dlg .t span{font-size:13px;color:var(--muted)}
 .dlg .t h2{font-size:26px;font-weight:700}
@@ -437,6 +460,8 @@ dialog{border-radius:24px}
 .toast{border-radius:999px}
 .mascot-empty{display:flex;align-items:center;gap:10px}
 .mascot-empty svg{width:34px;height:34px;flex:none}
+/* narrow phones: keep the one-line hints on one line */
+@media (max-width:360px){.mascot-empty{gap:8px}.mascot-empty svg{width:28px;height:28px}.mascot-empty span{font-size:13px;letter-spacing:-.01em}}
 
 /* feel like an app on the mobile web: no zoom when a field is focused (iOS zooms inputs under 16px),
    no double-tap zoom, no rubber-band bounce or pull-to-refresh, no sideways drift */
@@ -577,6 +602,7 @@ html{-webkit-text-size-adjust:100%}
         <div class="t">
           <h1>PR 보드 🏆</h1>
           <div class="sub">동작별 최고 기록과 추이</div>
+          <button type="button" class="help-link" id="prHelpOpen">❓ PR · 1RM이 뭐예요?</button>
         </div>
         <div class="seg" role="group" aria-label="단위">
           <button type="button" id="unitLb">lb</button>
@@ -586,12 +612,13 @@ html{-webkit-text-size-adjust:100%}
       </div>
       <form class="inline-add" id="liftAddForm" hidden>
         <input type="text" id="liftAddName" maxlength="30" placeholder="동작 이름 (예: 오버헤드 런지)" aria-label="새 동작 이름">
+        <select id="liftAddGroup" aria-label="카테고리"></select>
         <button type="submit" class="btn sm">추가</button>
       </form>
       <div class="group fav-group" id="favGroup">
-        <h3>⭐ 즐겨찾는 동작<small id="favCount"></small></h3>
+        <h3><svg class="star-i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.4l-5.01 2.65.96-5.6L3.9 9.5l5.6-.8z"/></svg> 즐겨찾는 동작<small id="favCount"></small></h3>
         <div class="lifts" id="favLifts"></div>
-        <p class="fav-hint" id="favHint">동작을 눌러 위쪽 ☆을 누르면 여기에 모아 볼 수 있어요. (최대 5개)</p>
+        <p class="fav-hint" id="favHint">동작을 눌러 위쪽 <svg class="star-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.4l-5.01 2.65.96-5.6L3.9 9.5l5.6-.8z"/></svg>을 누르면 여기에 모아 볼 수 있어요. (최대 5개)</p>
       </div>
       <div class="recent-pr" id="recentPr" hidden>
         <h2 class="sec-title" style="font-size:19px">최근에 깬 PR 🎉</h2>
@@ -756,7 +783,7 @@ html{-webkit-text-size-adjust:100%}
   <div class="dlg-bar">
     <button type="button" class="icon-btn" id="dlgClose" aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
     <span class="bt">기록 상세</span>
-    <button type="button" class="icon-btn fav-btn" id="dlgFav" aria-pressed="false" aria-label="즐겨찾기에 추가">☆</button>
+    <button type="button" class="icon-btn fav-btn" id="dlgFav" aria-pressed="false" aria-label="즐겨찾기에 추가"><svg class="star-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.4l-5.01 2.65.96-5.6L3.9 9.5l5.6-.8z"/></svg></button>
   </div>
   <div class="dlg">
     <div class="best-box">
@@ -803,8 +830,34 @@ html{-webkit-text-size-adjust:100%}
       <div class="blk-title" style="margin-bottom:4px">히스토리</div>
       <ul class="hist" id="hist"></ul>
     </div>
-    <div class="btns" id="dlgCustomRow" hidden>
-      <button type="button" class="btn ghost-danger sm" id="dlgDelLift">이 동작 삭제</button>
+    <div id="dlgCustomRow" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="group-pick"><label for="dlgGroup">카테고리</label><select id="dlgGroup"></select></div>
+      <div class="btns"><button type="button" class="btn ghost-danger sm" id="dlgDelLift">이 동작 삭제</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="prHelpDlg" aria-labelledby="prHelpTitle">
+  <div class="dlg-bar">
+    <button type="button" class="icon-btn" id="prHelpClose" aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+    <span class="bt" id="prHelpTitle">PR 보드 용어 설명</span>
+  </div>
+  <div class="dlg">
+    <div class="terms">
+      <div class="term"><h4>🏆 PR <small>Personal Record · 개인 최고 기록</small></h4>
+        <p>지금까지 내가 든 무게 중 <b>가장 무거운 기록</b>이에요. 예전 최고 기록을 넘으면 "새 PR!"이라고 축하해 드려요.</p>
+        <div class="ex">예) 백 스쿼트를 지난달 60kg, 오늘 65kg 들었다면 → <b>오늘이 새 PR</b> 🎉</div></div>
+      <div class="term"><h4>💪 1RM <small>One Rep Max · 1회 최대 무게</small></h4>
+        <p>딱 <b>한 번(1회)</b> 들 수 있는 가장 무거운 무게예요. 크로스핏에서 "1RM의 70%로 5개" 같은 식으로 무게를 정할 때 기준이 돼요.</p>
+        <div class="ex">예) 데드리프트를 100kg으로 한 번 들었다면 → <b>1RM은 100kg</b></div></div>
+      <div class="term"><h4>🔁 연속 횟수</h4>
+        <p>그 무게로 <b>쉬지 않고 몇 번</b> 들었는지예요. 1회면 그대로 1RM 기록이 되고, 여러 번이면 "80kg × 5회"처럼 남아요.</p></div>
+      <div class="term"><h4>📊 % 중량표</h4>
+        <p>1회 최고 무게(1RM)의 몇 %가 몇 kg인지 보여줘요. 코치님이 "1RM의 70%로 하세요"라고 하면 여기서 무게를 찾으면 돼요.</p></div>
+      <div class="term"><h4>⚖️ kg · lb</h4>
+        <p>크로스핏 박스에서는 파운드(lb)를 많이 써요. <b>1kg ≈ 2.2lb</b>예요. PR 보드 위쪽 단위 버튼으로 언제든 바꿀 수 있어요.</p></div>
+      <div class="term"><h4>🌱 처음이라면</h4>
+        <p>무거운 무게보다 <b>바른 자세가 먼저</b>예요. 코치님과 함께 확인한 무게부터 차근차근 기록해 보세요. 기록이 쌓이면 늘어나는 게 그래프로 보여요 📈</p></div>
     </div>
   </div>
 </dialog>
@@ -890,7 +943,7 @@ const S = {
   mode:'loading', workouts:{}, lifts:{}, settings:{customTypes:[]},
   unit: lsGet('chalklog.unit') === 'kg' ? 'kg' : 'lb',   // lb by default; a viewer's own choice is remembered
   month: new Date(now.getFullYear(), now.getMonth(), 1),
-  sel: todayStr(), formTypes: new Set(), formDirty:false, openLift:null,
+  sel: todayStr(), formTypes: new Set(), formDirty:false, openLift:null, addGroup:null,
 };
 let backend = null;
 
@@ -904,7 +957,12 @@ const MASCOT = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="13" w
 
 function liftList(){
   const groups = LIFT_GROUPS.map(([g, items]) => ({g, items: items.map(([id,name,en]) => ({id, name, en, custom:false, history:normHist(S.lifts[id] && S.lifts[id].history)}))}));
-  const custom = Object.keys(S.lifts).filter(id => S.lifts[id].custom)
+  const byName = Object.fromEntries(groups.map(g => [g.g, g]));
+  Object.keys(S.lifts).filter(id => S.lifts[id].custom && byName[S.lifts[id].group])
+    .map(id => ({id, name:S.lifts[id].name, en:'직접 추가한 동작', custom:true, group:S.lifts[id].group, history:normHist(S.lifts[id].history)}))
+    .sort((a,b) => a.name.localeCompare(b.name, 'ko'))
+    .forEach(it => byName[it.group].items.push(it));
+  const custom = Object.keys(S.lifts).filter(id => S.lifts[id].custom && !byName[S.lifts[id].group])
     .map(id => ({id, name:S.lifts[id].name, en:'내 동작', custom:true, history:normHist(S.lifts[id].history)}))
     .sort((a,b) => a.name.localeCompare(b.name, 'ko'));
   if (custom.length) groups.push({g:'내 동작', items:custom});
@@ -912,6 +970,8 @@ function liftList(){
 }
 /* favourite lifts (up to 5), kept in settings so they follow the account */
 const FAV_MAX = 5;
+/* rounded star (soft corners) for favourites */
+const starSvg = on => `<svg class="star-i${on ? ' on' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.4l-5.01 2.65.96-5.6L3.9 9.5l5.6-.8z"/></svg>`;
 function favList(){ return (S.settings.favLifts || []).filter(id => getLift(id)).slice(0, FAV_MAX); }
 async function toggleFav(id){
   const cur = favList(), on = cur.includes(id);
@@ -1438,7 +1498,7 @@ function renderBars(){
 }
 function renderRecent(){
   const days = Object.keys(S.workouts).sort().reverse().slice(0, 8);
-  if (!days.length){ $('#recent').innerHTML = `<li class="empty mascot-empty">${MASCOT}<span>아직 기록이 없어요. 오늘 한 운동을 골라 저장해 보세요!</span></li>`; return; }
+  if (!days.length){ $('#recent').innerHTML = `<li class="empty mascot-empty">${MASCOT}<span>아직 기록이 없어요. 오늘 운동을 저장해 보세요!</span></li>`; return; }
   $('#recent').innerHTML = days.map(d => {
     const w = S.workouts[d];
     const tags = (w.types || []).map(id => { const t = typeOf(id); return `<span class="te">${t.em} ${esc(t.name)}</span>`; }).join('');
@@ -1458,12 +1518,19 @@ function renderPR(){
     const b = bestOf(it.history); const dl = deltaOf(it.history);
     const w = b ? `<div class="w">${fmtW(b.kg)}<small>${u}</small>${repsTxt(b)}</div>` : `<div class="w none">눌러서 첫 기록하기 ✏️</div>`;
     const meta = b ? `<div class="meta"><span>${fmtDot(b.date)}</span>${dl > 0 ? `<span class="up">+${fmtW(dl)}${u}</span>` : ''}</div>` : `<div class="meta">기록 없음</div>`;
-    return `<button type="button" class="lift" data-lift="${esc(it.id)}"><div class="nm"><b>${favSet.has(it.id) ? '<span class="star" aria-label="즐겨찾기">★</span>' : ''}${esc(it.name)}</b><span>${esc(it.en)}</span></div>${w}${sparkline(it.history)}${meta}</button>`;
+    return `<button type="button" class="lift" data-lift="${esc(it.id)}"><div class="nm"><b>${favSet.has(it.id) ? `<span class="star" aria-label="즐겨찾기">${starSvg(true)}</span>` : ''}${esc(it.name)}</b><span>${esc(it.en)}</span></div>${w}${sparkline(it.history)}${meta}</button>`;
   };
   $('#favLifts').innerHTML = favs.map(id => card(getLift(id))).join('');
   $('#favLifts').hidden = !favs.length; $('#favHint').hidden = !!favs.length;
   $('#favCount').textContent = favs.length ? `${favs.length}/${FAV_MAX}` : '';
-  $('#groups').innerHTML = liftList().map(g => `<div class="group"><h3>${esc(g.g)}</h3><div class="lifts">${g.items.map(card).join('')}</div></div>`).join('');
+  $('#groups').innerHTML = liftList().map(g => {
+    const key = g.g === MY_GROUP ? '' : g.g, open = S.addGroup === key;
+    return `<div class="group"><div class="group-h"><h3>${esc(g.g)}</h3><button type="button" class="add-in" data-add-group="${esc(key)}" aria-expanded="${open}">+ 동작 추가</button></div>`
+      + (open ? `<form class="inline-add" data-group-form="${esc(key)}"><input type="text" maxlength="30" placeholder="${esc(GROUP_EX[key] || '동작 이름')}" aria-label="${esc(g.g)}에 추가할 동작 이름"><button type="submit" class="btn sm">추가</button></form>` : '')
+      + `<div class="lifts">${g.items.map(card).join('')}</div></div>`;
+  }).join('');
+  if (S.addGroup != null){ const f = $(`#groups [data-group-form="${CSS.escape(S.addGroup)}"] input`); if (f && document.activeElement !== f) f.focus(); }
+  fillGroupSelect($('#liftAddGroup'), $('#liftAddGroup').value || '');
   renderRecentPR();
   if (S.openLift) renderDlg();
 }
@@ -1496,7 +1563,7 @@ function drawTrend(it){
   const box = $('#trend');
   const h = it.history;
   $('#trendKey').hidden = h.length < 2;
-  if (h.length < 2){ box.innerHTML = `<div class="empty mascot-empty" style="padding-top:0">${MASCOT}<span>기록이 2개 이상 쌓이면 추이 그래프가 그려져요 📈</span></div>`; return; }
+  if (h.length < 2){ box.innerHTML = `<div class="empty mascot-empty" style="padding-top:0">${MASCOT}<span>기록 2개부터 그래프가 그려져요 📈</span></div>`; return; }
   const c = chronPR(h).map(e => ({...e, v: toUnit(e.kg), bv: toUnit(e.best), t: parse(e.date).getTime()}));
   const W = Math.max(280, Math.round(box.clientWidth || 480)), H = 210;
   const m = {l:38, r:64, t:16, b:28};
@@ -1560,14 +1627,50 @@ function setUnit(u){ S.unit = u; lsSet('chalklog.unit', u); renderPR(); }
 $('#unitKg').addEventListener('click', () => setUnit('kg'));
 $('#unitLb').addEventListener('click', () => setUnit('lb'));
 ['#groups', '#favLifts'].forEach(sel => $(sel).addEventListener('click', e => { const b = e.target.closest('[data-lift]'); if (b) openLift(b.dataset.lift); }));
-$('#liftAddToggle').addEventListener('click', () => { const f = $('#liftAddForm'); f.hidden = !f.hidden; if (!f.hidden) $('#liftAddName').focus(); });
+const MY_GROUP = '내 동작';
+const GROUP_EX = {'스쿼트':'예: 박스 스쿼트', '데드리프트':'예: 루마니안 데드리프트', '클린 & 저크':'예: 행 파워 클린', '스내치':'예: 행 파워 스내치', '프레스':'예: 덤벨 프레스', '':'예: 오버헤드 런지'};
+function fillGroupSelect(sel, value){
+  if (!sel) return;
+  sel.innerHTML = LIFT_GROUPS.map(([g]) => `<option value="${esc(g)}">${esc(g)}</option>`).join('') + `<option value="">${MY_GROUP}</option>`;
+  sel.value = value;
+}
+async function addLift(name, group){
+  name = (name || '').trim(); if (!name) return false;
+  if (!backend){ toast('아직 기록을 불러오는 중이에요.'); return false; }
+  const id = 'c_' + rid(), doc = {name, custom:true, history:[]};
+  if (group) doc.group = group;
+  try { await backend.saveLift(id, doc); toast(`'${name}' 동작을 ${group || MY_GROUP}에 추가했어요`); openLift(id); return true; }
+  catch(err){ toast(writeErr(err)); return false; }
+}
+$('#liftAddToggle').addEventListener('click', () => { const f = $('#liftAddForm'); f.hidden = !f.hidden; if (!f.hidden){ fillGroupSelect($('#liftAddGroup'), ''); $('#liftAddName').focus(); } });
+$('#groups').addEventListener('click', e => {
+  const b = e.target.closest('[data-add-group]'); if (!b) return;
+  const key = b.dataset.addGroup;
+  S.addGroup = S.addGroup === key ? null : key;
+  renderPR();
+});
+$('#groups').addEventListener('submit', async e => {
+  const f = e.target.closest('[data-group-form]'); if (!f) return;
+  e.preventDefault();
+  const key = f.dataset.groupForm, input = f.querySelector('input');
+  S.addGroup = null;
+  if (!await addLift(input.value, key)) { S.addGroup = key; }
+  renderPR();
+});
+$('#dlgGroup').addEventListener('change', async () => {
+  const it = getLift(S.openLift); if (!it || !it.custom) return;
+  const g = $('#dlgGroup').value;
+  const doc = {name:it.name, custom:true, history:it.history}; if (g) doc.group = g;
+  try { await backend.saveLift(it.id, doc); toast(`'${it.name}' 동작을 ${g || MY_GROUP}(으)로 옮겼어요`); }
+  catch(err){ toast(writeErr(err)); }
+});
+const prHelp = $('#prHelpDlg');
+$('#prHelpOpen').addEventListener('click', () => { try { prHelp.showModal(); } catch(e){ prHelp.setAttribute('open', ''); } });
+$('#prHelpClose').addEventListener('click', () => prHelp.close());
+prHelp.addEventListener('click', e => { if (e.target === prHelp) prHelp.close(); });
 $('#liftAddForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const name = $('#liftAddName').value.trim(); if (!name) return;
-  if (!backend){ toast('아직 기록을 불러오는 중이에요.'); return; }
-  const id = 'c_' + rid();
-  try { await backend.saveLift(id, {name, custom:true, history:[]}); $('#liftAddName').value = ''; $('#liftAddForm').hidden = true; toast(`'${name}' 동작을 추가했어요`); openLift(id); }
-  catch(err){ toast(writeErr(err)); }
+  if (await addLift($('#liftAddName').value, $('#liftAddGroup').value)){ $('#liftAddName').value = ''; $('#liftAddForm').hidden = true; }
 });
 
 const dlg = $('#liftDlg');
@@ -1590,7 +1693,7 @@ function renderDlg(){
   const u = S.unit;
   $('#dlgName').textContent = it.name; $('#dlgEn').textContent = it.en;
   const fav = favList().includes(it.id);
-  $('#dlgFav').textContent = fav ? '★' : '☆'; $('#dlgFav').setAttribute('aria-pressed', String(fav));
+  $('#dlgFav').innerHTML = starSvg(fav); $('#dlgFav').setAttribute('aria-pressed', String(fav));
   $('#dlgFav').setAttribute('aria-label', fav ? '즐겨찾기에서 빼기' : '즐겨찾기에 추가');
   $('#dlgWLab').textContent = `중량 (${u})`;
   $('#dlgW').step = u === 'lb' ? '1' : '0.5';
@@ -1610,8 +1713,9 @@ function renderDlg(){
   $('#hist').innerHTML = hist.length ? hist.map(e => `<li><span>${fmtDot(e.date)}</span><span><span class="hw">${fmtW(e.kg)}</span> ${u}${repsTxt(e)}${prIds.has(e.id) ? '<span class="pr-badge">PR</span>' : ''}</span><button type="button" class="btn sm ghost-danger" data-del="${esc(e.id)}">삭제</button></li>`).join('')
     : `<li class="empty" style="display:block">기록을 추가하면 여기에 쌓여요.</li>`;
   $('#dlgCustomRow').hidden = !it.custom;
+  if (it.custom) fillGroupSelect($('#dlgGroup'), it.group || '');
 }
-function liftDoc(it, history){ return {name:it.name, custom:!!it.custom, history}; }
+function liftDoc(it, history){ const d = {name:it.name, custom:!!it.custom, history}; if (it.group) d.group = it.group; return d; }
 $('#dlgForm').addEventListener('submit', async e => {
   e.preventDefault();
   const it = getLift(S.openLift); if (!it) return;
